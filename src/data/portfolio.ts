@@ -1,6 +1,6 @@
 export type Locale = "en" | "ar";
 
-export type ProjectCategory = "identity" | "campaign" | "arabic";
+export type ProjectCategory = "systems" | "identity" | "campaign" | "arabic";
 
 export interface LocalizedText {
   en: string;
@@ -36,7 +36,9 @@ export interface PortfolioProject {
 
 export interface EngineeringSystem {
   id: string;
+  projectId: string;
   codename: string;
+  image: string;
   title: LocalizedText;
   role: LocalizedText;
   summary: LocalizedText;
@@ -46,6 +48,7 @@ export interface EngineeringSystem {
   };
   stack: string[];
   status: LocalizedText;
+  liveUrl?: string;
 }
 
 export interface ServicePackage {
@@ -132,8 +135,8 @@ export const SITE_COPY = {
       label: { en: "Curated Brand Systems", ar: "هوية وحملة بصرية موثقة" },
     },
     {
-      value: "3",
-      label: { en: "Production AI Platforms", ar: "منظومات ذكاء اصطناعي عاملة" },
+      value: "4",
+      label: { en: "Production Systems & Apps", ar: "منصات وأنظمة برمجية عاملة" },
     },
     {
       value: "24–48h",
@@ -152,6 +155,7 @@ export const SITE_COPY = {
     },
     filters: {
       all: { en: "All Work", ar: "كل الأعمال" },
+      systems: { en: "AI & Software Systems", ar: "الأنظمة والتطبيقات" },
       identity: { en: "Brand & Logo Identity", ar: "الشعارات والهويات" },
       campaign: { en: "Campaign & Posters", ar: "البوسترات والحملات" },
       arabic: { en: "Arabic Branding", ar: "الهويات العربية" },
@@ -258,6 +262,234 @@ export const SITE_COPY = {
 } as const;
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: "vexora-hq-sys",
+    slug: "vexora-hq",
+    category: "systems",
+    featured: true,
+    year: "2026",
+    title: {
+      en: "Vexora HQ — Multi-Agent AI Command Center",
+      ar: "Vexora HQ — مركز القيادة متعدد الوكلاء بالذكاء الاصطناعي",
+    },
+    subtitle: {
+      en: "Next.js 16 • Google Gemini API • Supabase pgvector • Telegram Voice Gate",
+      ar: "Next.js 16 • Google Gemini API • Supabase pgvector • بوابة صوتية Telegram",
+    },
+    clientRegion: {
+      en: "Production AI System • Cloud Platform",
+      ar: "منظومة ذكاء اصطناعي عاملة • سحابة Vercel",
+    },
+    summary: {
+      en: "Executive AI operations hub orchestrating 4 autonomous specialist agents (Sara, Adam, Laila & Ziad) over a 768-dimensional HNSW pgvector semantic RAG database, synced with a 24/7 Telegram Arabic voice-to-action webhook.",
+      ar: "مركز قيادة تنفيذي ينسق عمل 4 وكلاء ذكاء اصطناعي متخصصين عبر قاعدة معرفة دلالية Supabase pgvector (768 بُعداً)، مرتبط لحظياً ببوت تلجرام صوتي وتفاعلي على مدار الساعة.",
+    },
+    challenge: {
+      en: "Bridge mobile Arabic voice directives directly into multi-step engineering, financial, and creative execution with instant human Approve/Reject decision gates and automated C-level PDF generation.",
+      ar: "تحويل التوجيهات الصوتية العربية من الهاتف مباشرة إلى خطط تنفيذ هندسية ومالية وإبداعية متسلسلة مع بوابة اعتماد فورية وتوليد تقارير PDF تنفيذية آلياً.",
+    },
+    deliverables: {
+      en: [
+        "Sequential 4-Agent Gemini AI Pipeline (@orchestrator -> @tech_lead -> @creative_dir)",
+        "Supabase pgvector 768-dim HNSW Semantic RAG & Auto-Learning Memory",
+        "24/7 Telegram Webhook Audio-to-Action & Approve/Reject Inline Gate",
+        "Automated C-Level Executive PDF Synthesis (pdf-lib)",
+      ],
+      ar: [
+        "تنسيق متسلسل لأربعة وكلاء ذكاء اصطناعي عبر Google Gemini API",
+        "ذاكرة دلالية Supabase pgvector مع تعلّم مستمر لتعديلات المدير التنفيذي",
+        "بوابة تلجرام صوتية ونصية حية مع أزرار اعتماد ورفض فورية",
+        "محرك توليد تقارير ومستندات PDF احترافية تلقائياً",
+      ],
+    },
+    palette: [
+      { hex: "#0A0B0F", name: "Obsidian Cockpit" },
+      { hex: "#D4AF6A", name: "Executive Gold" },
+      { hex: "#10B981", name: "Telemetry Emerald" },
+    ],
+    coverImage: "/projects/system-01-vexora-hq.jpg",
+    gallery: [
+      {
+        src: "/projects/system-01-vexora-hq.jpg",
+        caption: {
+          en: "Vexora HQ — Multi-Agent Orchestration, Vector RAG & Mobile Telegram Voice Architecture",
+          ar: "Vexora HQ — المعمارية الكاملة لتنسيق الوكلاء والبحث الدلالي وبوابة Telegram",
+        },
+      },
+    ],
+    entryTag: { en: "Production AI", ar: "نظام AI حي" },
+  },
+  {
+    id: "joyn-platform-sys",
+    slug: "joyn-platform",
+    category: "systems",
+    featured: true,
+    year: "2026",
+    title: {
+      en: "Joyn (Thrillix) — Full-Stack Marketplace & CRM Pro v4",
+      ar: "Joyn (Thrillix) — منصة حجز الأنشطة المتكاملة ونظام CRM Pro v4",
+    },
+    subtitle: {
+      en: "Next.js 16 • Supabase (25 SQL Migrations & RLS) • Stripe • next-intl AR/EN",
+      ar: "Next.js 16 • Supabase (25 SQL & RLS) • بوابة دفع Stripe • عربي/إنجليزي",
+    },
+    clientRegion: {
+      en: "Bilingual SaaS & Marketplace • Egypt / MENA",
+      ar: "منصة حجوزات ثنائية اللغة • مصر والخليج",
+    },
+    summary: {
+      en: "End-to-end bilingual sports academy & activity booking platform featuring Customer atomic wallet checkout, Partner QR ticket verification & schedule blockouts, Admin financial settlements, and integrated CRM Pro v4.",
+      ar: "منصة حجوزات شاملة للأكاديميات والأنشطة الرياضية باللغتين العربية والإنجليزية؛ تضم محفظة إلكترونية للعملاء، لوحة شركاء بماسح QR للتذاكر، ولوحة إدارة تسويات مالية مع CRM Pro v4.",
+    },
+    challenge: {
+      en: "Architect multi-role database security (Customer / Partner / Admin) across 25 PostgreSQL migrations with hardened Row-Level Security, atomic wallet RPCs, Stripe checkout, and seamless RTL/LTR UX.",
+      ar: "تأمين صلاحيات 3 أدوار مختلفة (عميل، شريك، إدارة) عبر 25 ملف SQL Migration وسياسات RLS صارمة مع عمليات محفظة ذرية آمنة وتكامل كامل مع Stripe.",
+    },
+    deliverables: {
+      en: [
+        "3 Role Portals: Customer Booking/Wallet, Partner QR Scanner, Admin Governance",
+        "25 PostgreSQL Migrations with Hardened RLS & Atomic Wallet RPC Locks",
+        "Stripe Checkout + Multilingual Routing (next-intl AR/EN)",
+        "Integrated Joyn CRM Pro v4 Lead Tracker & Financial Settlement Suite",
+      ],
+      ar: [
+        "ثلاث بوابات متكاملة: حجز ومحفظة للعميل، ماسح QR للشريك، وحوكمة للإدارة",
+        "25 ملف ترحيل SQL مؤمّن بالكامل بسياسات RLS وعمليات رصيد ذرية",
+        "بوابة دفع Stripe ودعم كامل للغتين العربية والإنجليزية",
+        "نظام متابعة مبيعات مدمج CRM Pro v4 وإدارة التسويات المالية",
+      ],
+    },
+    palette: [
+      { hex: "#6366F1", name: "Joyn Indigo" },
+      { hex: "#F43F5E", name: "Motion Coral" },
+      { hex: "#0F172A", name: "Slate Platform" },
+    ],
+    coverImage: "/projects/system-02-joyn-platform.jpg",
+    gallery: [
+      {
+        src: "/projects/system-02-joyn-platform.jpg",
+        caption: {
+          en: "Joyn / Thrillix — Marketplace UI, Multi-Role RLS Security & CRM Pro v4 Architecture",
+          ar: "منصة Joyn / Thrillix — الواجهات، أمان قاعدة البيانات RLS، وبوابات الإدارة",
+        },
+      },
+    ],
+    entryTag: { en: "Full-Stack SaaS", ar: "منصة متكاملة" },
+  },
+  {
+    id: "rostr-aviation-sys",
+    slug: "rostr-aviation",
+    category: "systems",
+    featured: true,
+    year: "2026",
+    title: {
+      en: "Rostr (OpsControl360) — Aviation AI Roster Platform",
+      ar: "Rostr (OpsControl360) — منصة الذكاء الاصطناعي لجدولة الطيران",
+    },
+    subtitle: {
+      en: "React 19 • Vite • Node.js / Express • SQLite • PDF/Excel 3-Shift Sync",
+      ar: "React 19 • Vite • Node.js / Express • SQLite • مزامنة جداول 3 ورديات",
+    },
+    clientRegion: {
+      en: "Aviation Operations • Cairo International Airport",
+      ar: "عمليات الطيران • مطار القاهرة الدولي",
+    },
+    summary: {
+      en: "Intelligent aviation crew and shift synchronization platform engineered from 18+ years of EgyptAir operations leadership, automating PDF/Excel roster parsing across 15-day 3-shift terminal schedules.",
+      ar: "نظام ذكي لمزامنة جداول الطواقم والورديات بُني من خبرة ميدانية تفوق 18 عاماً في مصر للطيران، يحوّل جداول PDF وExcel المعقدة لـ 15 يوماً إلى توزيع خالٍ من التعارضات.",
+    },
+    challenge: {
+      en: "Eliminate manual roster reconciliation errors by accurately parsing multi-column airline PDF timetables, fuzzy-matching staff records, and enforcing strict zero-overlap shift & rest validations.",
+      ar: "القضاء على أخطاء المطابقة اليدوية عبر استخراج الجداول من ملفات PDF متعددة الأعمدة بدقة عالية وفحص تعارضات الورديات والإجازات وأدوار الرحلات آلياً.",
+    },
+    deliverables: {
+      en: [
+        "Automated Airline PDF & Excel Multi-Format Roster Extraction Engine",
+        "3-Shift Cairo Terminal Synchronization & Hierarchical Role Verification",
+        "Fuzzy Staff Matching, Overlap Prevention & Off-Day Auditing",
+        "React 19 + Vite Operational Cockpit Backed by Express & SQLite",
+      ],
+      ar: [
+        "محرك استخراج ومطابقة آلي لجداول PDF وExcel التشغيلية",
+        "مزامنة الورديات الثلاثية والتحقق الهرمي لأدوار الطيران",
+        "كشف تلقائي للتداخلات وتعارضات أيام الراحة",
+        "لوحة تشغيل تفاعلية بـ React 19 وVite وخادم Express مع SQLite",
+      ],
+    },
+    palette: [
+      { hex: "#0369A1", name: "Aviation Cobalt" },
+      { hex: "#38BDF8", name: "Radar Cyan" },
+      { hex: "#0A0B0F", name: "Command Dark" },
+    ],
+    coverImage: "/projects/system-03-rostr-aviation.jpg",
+    gallery: [
+      {
+        src: "/projects/system-03-rostr-aviation.jpg",
+        caption: {
+          en: "Rostr Aviation AI — Brand Mark, PDF/Excel Pipeline & 3-Shift Diagnostics",
+          ar: "نظام Rostr — الهوية البصرية، مسار استخراج البيانات، وتشخيص الورديات",
+        },
+      },
+    ],
+    entryTag: { en: "Aviation AI", ar: "ذكاء عمليات الطيران" },
+  },
+  {
+    id: "jinny-engine-sys",
+    slug: "jinny-engine",
+    category: "systems",
+    featured: false,
+    year: "2026",
+    title: {
+      en: "Jinny — 24/7 Autonomous Market Scout & Voice Daemon",
+      ar: "Jinny — محرك صيد الفرص والمساعد الصوتي الآلي (24/7)",
+    },
+    subtitle: {
+      en: "Python Daemon • Local Vector RAG • Telegram TTS/STT • PDF/DOCX Engine",
+      ar: "Python Daemon • بحث دلالي محلي RAG • تلجرام صوتي • تقارير PDF/DOCX",
+    },
+    clientRegion: {
+      en: "Automation & AI Agents • Always-On Daemon",
+      ar: "الأتمتة والوكلاء الأذكياء • يعمل 24/7",
+    },
+    summary: {
+      en: "Always-on Python automation daemon combining scheduled opportunity scouting (`daily_scout.py`), local semantic RAG retrieval (`jinny_rag.py`), two-way bilingual Telegram voice briefings, and automated report generation.",
+      ar: "خدمة خلفية متكاملة بلغة Python تجمع بين الفحص اليومي للفرص وتقييمها، ذاكرة معرفة دلالية محلية (RAG)، إحاطات صوتية ثنائية اللغة عبر Telegram، وتوليد تقارير PDF وWord آلياً.",
+    },
+    challenge: {
+      en: "Keep freelance pipeline monitoring, executive reminders, and bilingual voice Q&A running continuously in the background with structured scoring and automated document digests.",
+      ar: "إبقاء مراقبة الفرص، والتذكيرات التنفيذية، والردود الصوتية السريعة باللغتين العربية والإنجليزية في حالة تشغيل دائم مع تصنيف دقيق وتصدير تقارير جاهزة.",
+    },
+    deliverables: {
+      en: [
+        "Scheduled Daily Opportunity Scout & Multi-Factor Scoring Pipeline",
+        "Local Semantic Knowledge Index (jinny_rag.py) for Fast Context Recall",
+        "Two-Way Bilingual Telegram Voice TTS/STT & Text Daemon",
+        "Automated Daily Executive Report Generator (Markdown, DOCX & PDF)",
+      ],
+      ar: [
+        "محرك فحص يومي مجدول وتقييم ذكي للفرص المتاحة",
+        "فهرس معرفة دلالي محلي لاستدعاء المعلومات والمشاريع فوراً",
+        "مساعد صوتي ونصي ثنائي اللغة عبر بوت Telegram",
+        "مولّد تقارير تنفيذية تلقائي بصيغ Markdown وDOCX وPDF",
+      ],
+    },
+    palette: [
+      { hex: "#10B981", name: "Daemon Emerald" },
+      { hex: "#D4AF6A", name: "Brief Gold" },
+      { hex: "#0B0D12", name: "Terminal Dark" },
+    ],
+    coverImage: "/projects/system-04-jinny-engine.jpg",
+    gallery: [
+      {
+        src: "/projects/system-04-jinny-engine.jpg",
+        caption: {
+          en: "Jinny Autonomous Engine — 4-Stage Scout Pipeline & Live Telemetry",
+          ar: "محرك Jinny الآلي — خط المراحل الأربع والتقارير الصوتية والملفات",
+        },
+      },
+    ],
+    entryTag: { en: "24/7 Automation", ar: "أتمتة ذكية 24/7" },
+  },
   {
     id: "mrcs-juices",
     slug: "mrcs-juices",
@@ -754,93 +986,131 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
 export const ENGINEERING_SYSTEMS: EngineeringSystem[] = [
   {
     id: "vexora-hq",
+    projectId: "vexora-hq-sys",
     codename: "PLATFORM // 01",
+    image: "/projects/system-01-vexora-hq.jpg",
     title: {
-      en: "Vexora HQ — Multi-Agent AI Operations Hub",
-      ar: "Vexora HQ — مركز عمليات متعدد الوكلاء بالذكاء الاصطناعي",
+      en: "Vexora HQ — Multi-Agent AI Command Center",
+      ar: "Vexora HQ — مركز القيادة متعدد الوكلاء بالذكاء الاصطناعي",
     },
     role: {
-      en: "Architect & Full-Stack AI Engineer",
-      ar: "مهندس معمارية ومطور Full-Stack AI",
+      en: "Founder & AI Systems Architect",
+      ar: "مؤسس ومهندس معمارية أنظمة AI",
     },
     summary: {
-      en: "Production web platform built with Next.js 16, React 19, Supabase, and @google/genai SDK featuring Arabic/English RTL-aware PDF generation, RAG context retrieval, and multi-agent executive workflows.",
-      ar: "منصة ويب تشغيلية بـ Next.js 16 وReact 19 وSupabase و@google/genai مع دعم توليد ملفات PDF بالعربية والإنجليزية (RTL/LTR)، وبحث دلالي RAG، وتدفقات عمل ذكية متعددة الوكلاء.",
+      en: "Production Next.js 16 + React 19 + Supabase pgvector hub orchestrating 4 specialist Gemini AI agents with 768-dim semantic RAG and 24/7 Telegram Arabic voice-to-action control.",
+      ar: "منصة Next.js 16 وReact 19 وSupabase pgvector تنسق عمل 4 وكلاء Gemini AI متخصصين مع بحث دلالي RAG وتحكم صوتي فوري عبر Telegram.",
     },
     highlights: {
       en: [
-        "Google Gemini API (@google/genai) multi-agent orchestration",
-        "Native Arabic PDF shaping & bidi layout engine (pdf-lib + bidi-js)",
-        "Supabase PostgreSQL + Tailwind v4 dark executive UI",
+        "Sequential 4-agent pipeline (Sara, Adam, Laila & Ziad)",
+        "768-dim HNSW pgvector RAG memory + C-level PDF synthesis",
+        "24/7 Telegram audio-to-action webhook with Approve/Reject gate",
       ],
       ar: [
-        "تنسيق وكلاء متعددين عبر واجهة Google Gemini API الرسمية",
-        "محرك توليد PDF يدعم تشكيل اللغة العربية واتجاه RTL بالكامل",
-        "قاعدة بيانات Supabase وواجهة تنفيذية حديثة بـ Tailwind v4",
+        "تنسيق متسلسل لأربعة وكلاء ذكاء اصطناعي متخصصين",
+        "ذاكرة دلالية HNSW pgvector مع توليد تقارير PDF تنفيذية",
+        "بوابة تلجرام صوتية لتحويل الأوامر بالعامية المصرية لمهام معتمدة",
       ],
     },
-    stack: ["Next.js 16", "React 19", "TypeScript", "@google/genai", "Supabase", "pdf-lib"],
-    status: { en: "Active Internal System", ar: "نظام تشغيلي فعلي" },
+    stack: ["Next.js 16", "React 19", "@google/genai", "Supabase pgvector", "Telegram API", "pdf-lib"],
+    status: { en: "Production Online", ar: "يعمل على الإنتاج" },
   },
   {
-    id: "jinny-engine",
-    codename: "AUTOMATION // 02",
+    id: "joyn-platform",
+    projectId: "joyn-platform-sys",
+    codename: "SAAS MARKETPLACE // 02",
+    image: "/projects/system-02-joyn-platform.jpg",
     title: {
-      en: "Jinny — Autonomous Market Scout & Voice Assistant",
-      ar: "Jinny — محرك صيد الفرص والمساعد الصوتي الآلي",
+      en: "Joyn (Thrillix) — Sports Marketplace & CRM Pro v4",
+      ar: "Joyn (Thrillix) — منصة حجز الأنشطة المتكاملة وCRM Pro v4",
     },
     role: {
-      en: "Creator & Python Systems Developer",
-      ar: "مبتكر ومطور أنظمة Python والذكاء الصوتي",
+      en: "Lead Full-Stack & Systems Architect",
+      ar: "مهندس معمارية ومطور المنصة المتكاملة",
     },
     summary: {
-      en: "Automated Python daemon pairing Telegram voice/text executive briefings with scheduled opportunity scouting, RAG knowledge retrieval, and scored daily project digests.",
-      ar: "خدمة خلفية مكتوبة بـ Python تربط تلجرام بإحاطات صوتية ونصية فورية، وتقوم بمسح يومي للمشاريع المتاحة وتصنيفها وتوليد تقارير تنفيذية بصيغ PDF وWord.",
+      en: "Full-stack bilingual (AR/EN) booking platform built with Next.js 16, Supabase (25 hardened RLS migrations), and Stripe featuring Customer wallet, Partner QR ticket scanner, Admin payouts & CRM Pro v4.",
+      ar: "منصة حجوزات ثنائية اللغة بـ Next.js 16 وSupabase (25 ملف SQL مؤمّن بـ RLS) وStripe مع محفظة عملاء، ماسح تذاكر QR للشركاء، ونظام CRM Pro v4.",
     },
     highlights: {
       en: [
-        "Scheduled contest & project scoring pipeline (daily_scout.py)",
-        "Interactive Arabic/English voice briefings & Telegram daemon",
-        "Local semantic RAG memory (jinny_rag.py) & automated PDF reports",
+        "3 dedicated role portals: Customer, Partner QR Ops & Admin",
+        "25 PostgreSQL migrations with hardened RLS & atomic wallet RPCs",
+        "Stripe payments, next-intl AR/EN & integrated CRM Pro v4",
       ],
       ar: [
-        "مراقبة وتقييم الفرص والمشاريع آلياً بشكل يومي",
-        "ملخصات صوتية وتفاعلية ثنائية اللغة عبر Telegram",
-        "ذاكرة معرفة دلالية محلية وتقارير PDF/DOCX آلية",
+        "ثلاث بوابات متكاملة للعميل والشريك (ماسح QR) والإدارة",
+        "25 ملف ترحيل SQL مؤمّن بالكامل بسياسات RLS وحماية الرصيد",
+        "تكامل Stripe ودعم عربي/إنجليزي كامل ونظام CRM Pro v4",
       ],
     },
-    stack: ["Python", "RAG Search", "Telegram Bot", "TTS/STT Audio", "Automation"],
-    status: { en: "Running 24/7 Daemon", ar: "يعمل في الخلفية 24/7" },
+    stack: ["Next.js 16", "Supabase RLS", "Stripe", "next-intl", "QR Verify", "CRM Pro v4"],
+    status: { en: "Full-Stack Live", ar: "منظومة SaaS متكاملة" },
   },
   {
-    id: "opscontrol360",
-    codename: "OPERATIONS // 03",
+    id: "rostr-opscontrol360",
+    projectId: "rostr-aviation-sys",
+    codename: "AVIATION OPS // 03",
+    image: "/projects/system-03-rostr-aviation.jpg",
     title: {
-      en: "OpsControl360 — Aviation Roster & Flight Intelligence",
-      ar: "OpsControl360 — منصة تحليل جداول الطيران والمناوبات",
+      en: "Rostr (OpsControl360) — Aviation AI Roster Platform",
+      ar: "Rostr (OpsControl360) — منصة الذكاء الاصطناعي لجدولة الطيران",
     },
     role: {
-      en: "Domain Operations Architect & Developer",
+      en: "Aviation Operations & Full-Stack Architect",
       ar: "مهندس عمليات الطيران ومطور المنصة",
     },
     summary: {
-      en: "Turnkey operational analytics system transforming raw PDF and Excel airline crew/passenger rosters into clean SQLite records and live shift-readiness dashboards.",
-      ar: "منصة تحليل عمليات تحوّل جداول الرحلات والمناوبات من ملفات PDF وExcel المعقدة إلى قواعد بيانات منظمة ولوحات متابعة تشغيلية فورية.",
+      en: "React 19 + Vite + Express + SQLite platform automating 15-day Cairo Airport 3-shift crew synchronization from complex airline PDF/Excel rosters with hierarchical validation.",
+      ar: "نظام React 19 وExpress وSQLite لمزامنة جداول الورديات الثلاثية لمطار القاهرة لمدة 15 يوماً من ملفات PDF وExcel المعقدة مع فحص التعارضات آلياً.",
     },
     highlights: {
       en: [
-        "Automated PDF & Excel roster ingestion & validation",
-        "On-time performance & shift coverage diagnostics",
-        "Built from 18+ years of real Cairo Airport ops insight",
+        "Automated PDF & Excel multi-column crew roster extraction",
+        "Zero-overlap shift, rest & hierarchical flight-role auditing",
+        "Engineered from 18+ years of real Cairo Airport command ops",
       ],
       ar: [
-        "استخراج وتحقق آلي من جداول PDF وExcel التشغيلية",
-        "مؤشرات تغطية الورديات وكفاءة الانضباط الزمني للرحلات",
-        "مصمم من خبرة ميدانية حقيقية تفوق 18 عاماً في مطار القاهرة",
+        "استخراج ومطابقة آلية لجداول الطواقم من PDF وExcel",
+        "كشف تلقائي للتداخلات وتعارضات الإجازات وأدوار الرحلات",
+        "مصمم من خبرة قيادية حقيقية تتجاوز 18 عاماً بمطار القاهرة",
       ],
     },
-    stack: ["TypeScript", "SQLite", "PDF/Excel Parsing", "Ops Dashboards", "IATA Logic"],
+    stack: ["React 19", "Vite", "Node / Express", "SQLite", "XLSX / PDF Sync", "IATA Ops"],
     status: { en: "Production Tooling", ar: "أداة تشغيلية متكاملة" },
+  },
+  {
+    id: "jinny-engine",
+    projectId: "jinny-engine-sys",
+    codename: "AUTOMATION // 04",
+    image: "/projects/system-04-jinny-engine.jpg",
+    title: {
+      en: "Jinny — 24/7 Autonomous Market Scout & Voice Engine",
+      ar: "Jinny — محرك صيد الفرص والمساعد الصوتي الآلي (24/7)",
+    },
+    role: {
+      en: "Creator & Python Automation Architect",
+      ar: "مبتكر ومطور أنظمة Python والأتمتة الذكية",
+    },
+    summary: {
+      en: "24/7 background Python daemon pairing scheduled opportunity scouting and multi-factor lead ranking with local semantic RAG memory, Telegram voice briefings, and PDF/DOCX exports.",
+      ar: "خدمة خلفية تعمل 24/7 بلغة Python تجمع الفحص اليومي للفرص وتقييمها مع ذاكرة دلالية RAG وتقارير صوتية عبر Telegram وتصدير PDF/DOCX تلقائي.",
+    },
+    highlights: {
+      en: [
+        "Scheduled daily opportunity scout & scoring pipeline (daily_scout.py)",
+        "Two-way Arabic/English Telegram voice TTS/STT daemon",
+        "Local semantic RAG index & automated PDF/DOCX digest generator",
+      ],
+      ar: [
+        "مراقبة وتقييم الفرص آلياً بشكل يومي مجدول",
+        "تفاعل صوتي ونصي فوري ثنائي اللغة عبر Telegram",
+        "ذاكرة دلالية محلية وتوليد تقارير PDF/DOCX تلقائياً",
+      ],
+    },
+    stack: ["Python 3.10", "Local RAG", "Telegram Bot", "TTS / STT", "PDF / DOCX"],
+    status: { en: "Running 24/7 Daemon", ar: "يعمل في الخلفية 24/7" },
   },
 ];
 
