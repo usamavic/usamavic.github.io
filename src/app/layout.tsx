@@ -22,13 +22,13 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Mohamed Osama Elhosieny | Brand Identity, Full-Stack AI & Video Studio",
+  title: "Mohamed Osama Elhosieny | Tech Entrepreneur & AI Systems Architect",
   description:
-    "Bilingual portfolio of Mohamed Osama Elhosieny (@moehussieny) — Brand & Logo Designer, Full-Stack AI Engineer (Next.js & Gemini API), CapCut Video Ads Creator, and 18+ year Aviation Operations Leader.",
+    "Mohamed Osama Elhosieny (@moehussieny) — Tech Entrepreneur & AI Systems Architect building production AI platforms, full-stack applications (Next.js & Gemini API), and executive brand identities backed by 18+ years of aviation operations leadership.",
   openGraph: {
-    title: "Mohamed Osama Elhosieny | Brand Identity, Full-Stack AI & Video Studio",
+    title: "Mohamed Osama Elhosieny | Tech Entrepreneur & AI Systems Architect",
     description:
-      "Curated brand identities, multi-poster campaigns, CapCut video ads, and Next.js + Gemini AI platforms.",
+      "Production AI systems, full-stack applications, executive brand identities, and high-converting commercial campaigns.",
     type: "website",
   },
 };

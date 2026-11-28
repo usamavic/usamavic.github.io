@@ -67,14 +67,18 @@ export const PROFILE_URLS = {
 
 export const SITE_COPY = {
   brandMonogram: "MO",
+  pageTitle: {
+    en: "Mohamed Osama Elhosieny | Tech Entrepreneur & AI Systems Architect",
+    ar: "محمد أسامة الحسيني | رائد أعمال تقني ومهندس أنظمة وتطبيقات ذكاء اصطناعي",
+  },
   fullName: {
     en: "Mohamed Osama Elhosieny",
     ar: "محمد أسامة الحسيني",
   },
   handle: "@moehussieny",
   nav: {
-    work: { en: "Selected Work", ar: "أبرز الأعمال" },
-    engineering: { en: "AI & Systems", ar: "الذكاء الاصطناعي" },
+    work: { en: "Brand Work", ar: "الهويات والأعمال" },
+    engineering: { en: "Systems & AI", ar: "الأنظمة والتطبيقات" },
     services: { en: "Services", ar: "الخدمات" },
     about: { en: "About", ar: "نبذة عني" },
     contact: { en: "Brief Builder", ar: "اطلب مشروعك" },
@@ -82,28 +86,28 @@ export const SITE_COPY = {
   },
   hero: {
     badge: {
-      en: "Available for Brand Systems, Campaign Posters, CapCut Ads & AI Apps",
-      ar: "متاح لمشاريع الهويات البصرية، البوسترات، إعلانات CapCut وتطبيقات الذكاء الاصطناعي",
+      en: "Tech Entrepreneur • AI Systems Architect • Brand Builder",
+      ar: "رائد أعمال تقني • مهندس أنظمة وتطبيقات AI • بناء الهويات التجارية",
     },
     headlinePrefix: {
-      en: "Precision",
-      ar: "تصميم",
+      en: "From",
+      ar: "من بناء",
     },
     headlineSerif: {
-      en: "Brand Identity,",
-      ar: "هويات بصرية راقية",
+      en: "Brand Vision",
+      ar: "الهوية التجارية..",
     },
     headlineSuffix: {
-      en: "engineered with AI.",
-      ar: "مدعومة بهندسة الذكاء الاصطناعي.",
+      en: "to Production AI Systems.",
+      ar: "إلى هندسة الأنظمة والتطبيقات الذكية.",
     },
     subheadline: {
-      en: "Mohamed Osama Elhosieny — Brand & Logo Designer, Full-Stack AI Engineer (Next.js & Gemini API), and Short-Form CapCut Video Ads Creator backed by 18+ years of Aviation Operations Leadership.",
-      ar: "محمد أسامة الحسيني — مصمم شعارات وهويات بصرية متكاملة، مهندس برمجيات Full-Stack AI (بـ Next.js وGemini API)، وصانع إعلانات فيديو سريعة عبر CapCut بخبرة قيادية تتجاوز 18 عاماً في عمليات الطيران.",
+      en: "Mohamed Osama Elhosieny — Tech Entrepreneur & AI Systems Architect designing full-stack platforms, intelligent operational software (Next.js & Gemini AI), and authoritative brand identities backed by 18+ years of Cairo Airport operations leadership.",
+      ar: "محمد أسامة الحسيني — رائد أعمال تقني ومهندس أنظمة وتطبيقات ذكاء اصطناعي؛ أبني المنصات والأنظمة التشغيلية الحديثة (Next.js وGemini AI) وأصمم الهويات التجارية القيادية بخبرة تتجاوز 18 عاماً في عمليات مطار القاهرة الدولي.",
     },
     primaryCta: {
-      en: "Explore Selected Work",
-      ar: "استعرض معرض الأعمال",
+      en: "Explore Systems & Work",
+      ar: "استعرض الأنظمة والأعمال",
     },
     secondaryCta: {
       en: "Start a Project Brief",
@@ -199,8 +203,8 @@ export const SITE_COPY = {
       ar: "أحمل بكالوريوس علوم الحاسب (مودرن أكاديمي بالمعادي) وخبرة قيادية تتجاوز 18 عاماً في إدارة عمليات الركاب والرحلات بمصر للطيران في مطار القاهرة الدولي؛ ما يمنح كل مشروع تصميم أو برمجة التزاماً صارماً بالمواعيد ودقة تنفيذية لا تقبل العشوائية.",
     },
     body2: {
-      en: "That operational mindset powers both my visual studio—delivering high-contrast brand systems, posters, and high-retention CapCut video ads—and my engineering stack in Next.js, React, Supabase, Python, and Google Gemini AI.",
-      ar: "هذه العقلية القيادية تنعكس مباشرة على جودة الهويات البصرية والبوسترات وإعلانات الفيديو عبر CapCut، وكذلك على بناء الأنظمة البرمجية الحديثة باستخدام Next.js وReact وSupabase وPython وGoogle Gemini AI.",
+      en: "That operational mindset powers both my engineering architecture—shipping full-stack Next.js, React, Supabase, Python, and Google Gemini AI systems—and my creative direction for executive brand identities, print campaigns, and high-retention commercial launch media.",
+      ar: "هذه العقلية القيادية تنعكس مباشرة على بناء الأنظمة والتطبيقات الحديثة بـ Next.js وReact وSupabase وPython وGoogle Gemini AI، كما تضمن دقة وجودة الهويات التجارية وحملات الإطلاق التسويقية.",
     },
     highlights: [
       {
@@ -212,8 +216,8 @@ export const SITE_COPY = {
         detail: { en: "EgyptAir Flight & Passenger Operations Discipline", ar: "مصر للطيران — إدارة العمليات والأزمات بدقة" },
       },
       {
-        title: { en: "Multi-Disciplinary Studio", ar: "استوديو متعدد التخصصات" },
-        detail: { en: "Logo Identity + CapCut Video Ads + Next.js AI", ar: "هويات بصرية + إعلانات CapCut + برمجة AI" },
+        title: { en: "End-to-End Venture Builder", ar: "بناء المنظومات والمشاريع" },
+        detail: { en: "AI Systems + Brand Architecture + Launch Media", ar: "أنظمة ذكاء اصطناعي + هويات تجارية + حملات إطلاق" },
       },
     ],
   },
@@ -247,8 +251,8 @@ export const SITE_COPY = {
       ar: "محمد أسامة الحسيني — صُمم وبُني بواسطة Next.js 16.",
     },
     note: {
-      en: "Verified Live Portfolio • Brand Identity • AI Systems • CapCut Ads",
-      ar: "معرض أعمال موثق • هويات بصرية • أنظمة ذكاء اصطناعي • إعلانات CapCut",
+      en: "Tech Entrepreneur • AI Systems Architecture • Executive Brand Identity",
+      ar: "رائد أعمال تقني • هندسة الأنظمة والذكاء الاصطناعي • الهويات التجارية",
     },
   },
 } as const;
@@ -842,10 +846,36 @@ export const ENGINEERING_SYSTEMS: EngineeringSystem[] = [
 
 export const SERVICE_PACKAGES: ServicePackage[] = [
   {
+    id: "fullstack-ai",
+    title: {
+      en: "AI Systems & Full-Stack Applications",
+      ar: "بناء الأنظمة الذكية وتطبيقات الويب المتكاملة",
+    },
+    priceRange: "$1,200 – $5,000+",
+    turnaround: { en: "1–3 Weeks", ar: "1 إلى 3 أسابيع" },
+    description: {
+      en: "Production web platforms, operations dashboards, and custom Gemini AI automation backends engineered in Next.js, TypeScript, and Supabase for speed, reliability, and RTL/LTR polish.",
+      ar: "بناء منصات وتطبيقات ويب تشغيلية ولوحات تحكم ذكية وأتمتة متكاملة باستخدام Next.js وTypeScript وSupabase وGoogle Gemini API مع دعم احترافي للعربية والإنجليزية.",
+    },
+    deliverables: {
+      en: [
+        "Next.js / React / TypeScript Clean Architecture",
+        "Google Gemini AI & Supabase Database Integration",
+        "Responsive Dark/Light UI + Production Deployment",
+      ],
+      ar: [
+        "تطوير متكامل بـ Next.js وReact وTypeScript",
+        "ربط ذكي مع Google Gemini API وقاعدة بيانات Supabase",
+        "واجهة تنفيذية سريعة وجاهزة للنشر السحابي",
+      ],
+    },
+    featured: true,
+  },
+  {
     id: "brand-identity",
     title: {
-      en: "Brand & Logo Identity Suite",
-      ar: "باقة الشعار والهوية البصرية المتكاملة",
+      en: "Executive Brand & Logo Architecture",
+      ar: "تصميم الهوية التجارية والشعارات القيادية",
     },
     priceRange: "$150 – $500",
     turnaround: { en: "2–4 Days", ar: "2 إلى 4 أيام" },
@@ -865,55 +895,29 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
         "صور عالية الدقة مع موك أب للكروت والأوراق الرسمية",
       ],
     },
-    featured: true,
   },
   {
     id: "posters-capcut",
     title: {
-      en: "Campaign Posters & CapCut Video Ads",
-      ar: "باقة البوسترات الإعلانية وفيديوهات CapCut",
+      en: "Campaign Posters & Commercial Launch Media",
+      ar: "بوسترات الحملات وإنتاج الإعلانات المرئية",
     },
     priceRange: "$150 – $450",
     turnaround: { en: "24–48 Hours", ar: "24 إلى 48 ساعة" },
     description: {
-      en: "Scroll-stopping commercial posters and fast-cut vertical Reels/TikTok ads edited in CapCut with sharp opening hooks, pacing, sound design, and clear CTAs.",
-      ar: "تصميم بوسترات حملات متكاملة بالإضافة لمونتاج إعلانات الفيديو السريعة بـ CapCut مع خطاف بصري قوي (Hooks) ومؤثرات صوتية مخصصة للمبيعات.",
+      en: "Scroll-stopping commercial poster suites and fast-cut vertical Reels/TikTok commercial video ads structured with sharp hooks, dynamic pacing, and conversion CTAs.",
+      ar: "تصميم بوسترات حملات متكاملة بالإضافة لإنتاج فيديوهات إعلانية قصيرة وسريعة عالية التحويل لمنصات Reels وTikTok مع كتابة الخطاف الإعلاني ومزامنة الصوت.",
     },
     deliverables: {
       en: [
         "Print & Social Poster Series (Custom Assets)",
-        "High-Retention Reels / TikTok / Shorts Ad Cut",
-        "Ad Copy Hooks + Subtitles & Audio Sync",
+        "High-Retention Reels / TikTok / Shorts Video Ad",
+        "Conversion Hooks + Subtitles & Audio Sync",
       ],
       ar: [
         "سلسلة بوسترات مخصصة للطباعة ومنصات التواصل",
-        "فيديو إعلاني سريع ومؤثر لـ Reels وTikTok",
+        "فيديو إعلاني سريع وعالي التحويل لـ Reels وTikTok",
         "صياغة الخطاف الإعلاني ومزامنة الصوت والنصوص",
-      ],
-    },
-  },
-  {
-    id: "fullstack-ai",
-    title: {
-      en: "Full-Stack Next.js & Gemini AI Apps",
-      ar: "باقة تطوير مواقع وتطبيقات الذكاء الاصطناعي",
-    },
-    priceRange: "$1,200 – $5,000+",
-    turnaround: { en: "1–3 Weeks", ar: "1 إلى 3 أسابيع" },
-    description: {
-      en: "Modern web applications, interactive brand sites, operations dashboards, and custom Gemini AI automation backends engineered for speed, reliability, and RTL/LTR polish.",
-      ar: "بناء مواقع وتطبيقات ويب حديثة بـ Next.js ولوحات تحكم وأتمتة مخصصة مدعومة بـ Google Gemini API، مع دعم كامل للغتين العربية والإنجليزية.",
-    },
-    deliverables: {
-      en: [
-        "Next.js / React / TypeScript Clean Architecture",
-        "Google Gemini AI & Supabase Database Integration",
-        "Responsive Dark/Light UI + Production Deployment",
-      ],
-      ar: [
-        "تطوير متكامل بـ Next.js وReact وTypeScript",
-        "ربط ذكي مع Google Gemini API وقاعدة بيانات Supabase",
-        "تصميم متجاوب سريع الأداء وجاهز للنشر السحابي",
       ],
     },
   },

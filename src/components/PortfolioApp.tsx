@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   ClipboardCopy,
   Code2,
-  Compass,
   Cpu,
   ExternalLink,
   Film,
@@ -75,10 +74,11 @@ export default function PortfolioApp() {
   const [projectNotes, setProjectNotes] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Sync HTML dir/lang with active locale
+  // Sync HTML dir/lang + document title with active locale
   useEffect(() => {
     document.documentElement.lang = locale;
     document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    document.title = SITE_COPY.pageTitle[locale];
   }, [locale]);
 
   const toggleLocale = () => {
@@ -212,11 +212,11 @@ export default function PortfolioApp() {
           </a>
 
           <nav className="hidden items-center gap-6 text-sm text-[#C7C9D3] md:flex">
-            <a href="#work" className="transition hover:text-[#D4AF6A]">
-              {SITE_COPY.nav.work[locale]}
-            </a>
             <a href="#engineering" className="transition hover:text-[#D4AF6A]">
               {SITE_COPY.nav.engineering[locale]}
+            </a>
+            <a href="#work" className="transition hover:text-[#D4AF6A]">
+              {SITE_COPY.nav.work[locale]}
             </a>
             <a href="#services" className="transition hover:text-[#D4AF6A]">
               {SITE_COPY.nav.services[locale]}
@@ -280,7 +280,7 @@ export default function PortfolioApp() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#work"
+                  href="#engineering"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#D4AF6A] px-6 py-3.5 text-sm font-semibold text-[#0A0B0E] transition hover:bg-[#E6C98E]"
                 >
                   <span>{SITE_COPY.hero.primaryCta[locale]}</span>
@@ -389,10 +389,91 @@ export default function PortfolioApp() {
           </div>
         </section>
 
-        {/* SELECTED WORK GALLERY */}
+        {/* FULL-STACK AI & ENGINEERING SYSTEMS (Elevated First) */}
+        <section
+          id="engineering"
+          className="border-t border-white/[0.08] bg-[#0D0F14]/70 py-16 sm:py-24"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <div className="text-xs font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
+                {SITE_COPY.engineeringSection.kicker[locale]}
+              </div>
+              <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#F6F4EE] sm:text-4xl">
+                {SITE_COPY.engineeringSection.title[locale]}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-[#9AA0AE]">
+                {SITE_COPY.engineeringSection.subtitle[locale]}
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+              {ENGINEERING_SYSTEMS.map((sys, idx) => {
+                const IconComp = idx === 0 ? Cpu : idx === 1 ? Code2 : Plane;
+                return (
+                  <div
+                    key={sys.id}
+                    className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111318] p-6 transition hover:border-[#D4AF6A]/45"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-mono text-xs tracking-widest text-[#D4AF6A]">
+                          {sys.codename}
+                        </span>
+                        <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                          {sys.status[locale]}
+                        </span>
+                      </div>
+
+                      <div className="mt-5 flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF6A]/30 bg-[#D4AF6A]/10 text-[#D4AF6A]">
+                        <IconComp className="h-5 w-5" />
+                      </div>
+
+                      <h3 className="mt-4 text-xl font-semibold text-[#F6F4EE]">
+                        {sys.title[locale]}
+                      </h3>
+                      <div className="mt-1 text-xs font-medium text-[#D4AF6A]">
+                        {sys.role[locale]}
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-[#A7ACB8]">
+                        {sys.summary[locale]}
+                      </p>
+
+                      <ul className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
+                        {sys.highlights[locale].map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-xs leading-relaxed text-[#D7D4CB]"
+                          >
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF6A]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4">
+                      {sys.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          dir="ltr"
+                          className="rounded-md border border-white/10 bg-[#161922] px-2.5 py-1 font-mono text-[11px] text-[#C7C9D3]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* SELECTED BRAND WORK GALLERY */}
         <section
           id="work"
-          className="border-t border-white/[0.08] bg-[#0D0F14]/70 py-16 sm:py-24"
+          className="border-t border-white/[0.08] py-16 sm:py-24"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -526,88 +607,7 @@ export default function PortfolioApp() {
           </div>
         </section>
 
-        {/* FULL-STACK AI & ENGINEERING SYSTEMS */}
-        <section
-          id="engineering"
-          className="border-t border-white/[0.08] py-16 sm:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <div className="text-xs font-semibold tracking-[0.18em] text-[#D4AF6A] uppercase">
-                {SITE_COPY.engineeringSection.kicker[locale]}
-              </div>
-              <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#F6F4EE] sm:text-4xl">
-                {SITE_COPY.engineeringSection.title[locale]}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-[#9AA0AE]">
-                {SITE_COPY.engineeringSection.subtitle[locale]}
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {ENGINEERING_SYSTEMS.map((sys, idx) => {
-                const IconComp = idx === 0 ? Cpu : idx === 1 ? Code2 : Plane;
-                return (
-                  <div
-                    key={sys.id}
-                    className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#111318] p-6 transition hover:border-[#D4AF6A]/45"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="font-mono text-xs tracking-widest text-[#D4AF6A]">
-                          {sys.codename}
-                        </span>
-                        <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                          {sys.status[locale]}
-                        </span>
-                      </div>
-
-                      <div className="mt-5 flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4AF6A]/30 bg-[#D4AF6A]/10 text-[#D4AF6A]">
-                        <IconComp className="h-5 w-5" />
-                      </div>
-
-                      <h3 className="mt-4 text-xl font-semibold text-[#F6F4EE]">
-                        {sys.title[locale]}
-                      </h3>
-                      <div className="mt-1 text-xs font-medium text-[#D4AF6A]">
-                        {sys.role[locale]}
-                      </div>
-                      <p className="mt-3 text-sm leading-relaxed text-[#A7ACB8]">
-                        {sys.summary[locale]}
-                      </p>
-
-                      <ul className="mt-5 space-y-2 border-t border-white/[0.08] pt-4">
-                        {sys.highlights[locale].map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-[#D7D4CB]"
-                          >
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF6A]" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4">
-                      {sys.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          dir="ltr"
-                          className="rounded-md border border-white/10 bg-[#161922] px-2.5 py-1 font-mono text-[11px] text-[#C7C9D3]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* SERVICES & CAPCUT VIDEO STUDIO */}
+        {/* STUDIO SERVICES */}
         <section
           id="services"
           className="border-t border-white/[0.08] bg-[#0D0F14]/70 py-16 sm:py-24"
@@ -626,9 +626,13 @@ export default function PortfolioApp() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-              {SERVICE_PACKAGES.map((pkg, idx) => {
+              {SERVICE_PACKAGES.map((pkg) => {
                 const SvcIcon =
-                  idx === 0 ? Palette : idx === 1 ? Film : Compass;
+                  pkg.id === "fullstack-ai"
+                    ? Cpu
+                    : pkg.id === "brand-identity"
+                      ? Palette
+                      : Film;
                 return (
                   <div
                     key={pkg.id}
