@@ -68,12 +68,12 @@ export const PROFILE_URLS = {
 export const SITE_COPY = {
   brandMonogram: "MO",
   pageTitle: {
-    en: "Mohamed Osama Elhosieny | Tech Entrepreneur & AI Systems Architect",
-    ar: "محمد أسامة الحسيني | رائد أعمال تقني ومهندس أنظمة وتطبيقات ذكاء اصطناعي",
+    en: "M. Osama | Tech Entrepreneur & AI Systems Architect",
+    ar: "م. أسامة | رائد أعمال تقني ومهندس أنظمة وتطبيقات ذكاء اصطناعي",
   },
   fullName: {
-    en: "Mohamed Osama Elhosieny",
-    ar: "محمد أسامة الحسيني",
+    en: "M. Osama",
+    ar: "م. أسامة",
   },
   handle: "@moehussieny",
   nav: {
@@ -102,8 +102,8 @@ export const SITE_COPY = {
       ar: "إلى هندسة الأنظمة والتطبيقات الذكية.",
     },
     subheadline: {
-      en: "Mohamed Osama Elhosieny — Tech Entrepreneur & AI Systems Architect designing full-stack platforms, intelligent operational software (Next.js & Gemini AI), and authoritative brand identities backed by 18+ years of Cairo Airport operations leadership.",
-      ar: "محمد أسامة الحسيني — رائد أعمال تقني ومهندس أنظمة وتطبيقات ذكاء اصطناعي؛ أبني المنصات والأنظمة التشغيلية الحديثة (Next.js وGemini AI) وأصمم الهويات التجارية القيادية بخبرة تتجاوز 18 عاماً في عمليات مطار القاهرة الدولي.",
+      en: "M. Osama — Tech Entrepreneur & AI Systems Architect designing full-stack platforms, intelligent operational software (Next.js & Gemini AI), and authoritative brand identities backed by 18+ years of Cairo Airport operations leadership.",
+      ar: "م. أسامة — رائد أعمال تقني ومهندس أنظمة وتطبيقات ذكاء اصطناعي؛ أبني المنصات والأنظمة التشغيلية الحديثة (Next.js وGemini AI) وأصمم الهويات التجارية القيادية بخبرة تتجاوز 18 عاماً في عمليات مطار القاهرة الدولي.",
     },
     primaryCta: {
       en: "Explore Systems & Work",
@@ -247,8 +247,8 @@ export const SITE_COPY = {
   },
   footer: {
     rights: {
-      en: "Mohamed Osama Elhosieny — Crafted in Next.js 16.",
-      ar: "محمد أسامة الحسيني — صُمم وبُني بواسطة Next.js 16.",
+      en: "M. Osama — Crafted in Next.js 16.",
+      ar: "م. أسامة — صُمم وبُني بواسطة Next.js 16.",
     },
     note: {
       en: "Tech Entrepreneur • AI Systems Architecture • Executive Brand Identity",

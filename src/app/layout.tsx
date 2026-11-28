@@ -22,11 +22,11 @@ const cairo = Cairo({
 });
 
 export const metadata: Metadata = {
-  title: "Mohamed Osama Elhosieny | Tech Entrepreneur & AI Systems Architect",
+  title: "M. Osama | Tech Entrepreneur & AI Systems Architect",
   description:
-    "Mohamed Osama Elhosieny (@moehussieny) — Tech Entrepreneur & AI Systems Architect building production AI platforms, full-stack applications (Next.js & Gemini API), and executive brand identities backed by 18+ years of aviation operations leadership.",
+    "M. Osama (@moehussieny) — Tech Entrepreneur & AI Systems Architect building production AI platforms, full-stack applications (Next.js & Gemini API), and executive brand identities backed by 18+ years of aviation operations leadership.",
   openGraph: {
-    title: "Mohamed Osama Elhosieny | Tech Entrepreneur & AI Systems Architect",
+    title: "M. Osama | Tech Entrepreneur & AI Systems Architect",
     description:
       "Production AI systems, full-stack applications, executive brand identities, and high-converting commercial campaigns.",
     type: "website",

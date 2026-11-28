@@ -132,10 +132,10 @@ export default function PortfolioApp() {
         : "Looking for tailored scope, timeline, and creative direction.");
 
     if (locale === "ar") {
-      return `مرحباً محمد أسامة (@moehussieny)،\nأرغب في بدء مشروع جديد:\n• مسار الخدمة: ${selectedService.title.ar}\n• اسم المشروع / البراند: ${brandDisplay}\n• الميزانية المستهدفة: ${budgetRange}\n• التفاصيل والأهداف: ${notesDisplay}\n\nبانتظار تواصلك على Freelancer لمناقشة الخطوات الأولى.`;
+      return `مرحباً م. أسامة (@moehussieny)،\nأرغب في بدء مشروع جديد:\n• مسار الخدمة: ${selectedService.title.ar}\n• اسم المشروع / البراند: ${brandDisplay}\n• الميزانية المستهدفة: ${budgetRange}\n• التفاصيل والأهداف: ${notesDisplay}\n\nبانتظار تواصلك على Freelancer لمناقشة الخطوات الأولى.`;
     }
 
-    return `Hello Mohamed Osama (@moehussieny),\nI would like to initiate a new project:\n• Service Track: ${selectedService.title.en}\n• Brand / Project Name: ${brandDisplay}\n• Target Budget: ${budgetRange}\n• Goals & Notes: ${notesDisplay}\n\nLooking forward to kicking off on Freelancer.`;
+    return `Hello M. Osama (@moehussieny),\nI would like to initiate a new project:\n• Service Track: ${selectedService.title.en}\n• Brand / Project Name: ${brandDisplay}\n• Target Budget: ${budgetRange}\n• Goals & Notes: ${notesDisplay}\n\nLooking forward to kicking off on Freelancer.`;
   }, [locale, selectedService, brandName, budgetRange, projectNotes]);
 
   const handleCopyBrief = async () => {
