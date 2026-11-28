@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0a0b0e;
+  --bg-charcoal: #111318;
+  --bg-elevated: #161922;
+  --gold-champagne: #d4af6a;
+  --gold-soft: #e6c98e;
+  --ivory: #f6f4ee;
+  --slate-muted: #9aa0ae;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--ivory);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-arabic: var(--font-cairo), var(--font-jakarta), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-cairo), var(--font-jakarta), sans-serif;
+}
+
+.font-display-serif {
+  font-family: var(--font-instrument), Georgia, serif;
+}
+
+html[dir="rtl"] .font-display-serif {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+.bg-grid-architectural {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #232734;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af6a;
+}

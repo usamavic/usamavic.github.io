@@ -1,0 +1,920 @@
+export type Locale = "en" | "ar";
+
+export type ProjectCategory = "identity" | "campaign" | "arabic";
+
+export interface LocalizedText {
+  en: string;
+  ar: string;
+}
+
+export interface ProjectSlide {
+  src: string;
+  caption: LocalizedText;
+}
+
+export interface PortfolioProject {
+  id: string;
+  slug: string;
+  category: ProjectCategory;
+  featured: boolean;
+  year: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  clientRegion: LocalizedText;
+  summary: LocalizedText;
+  challenge: LocalizedText;
+  deliverables: {
+    en: string[];
+    ar: string[];
+  };
+  palette: { hex: string; name: string }[];
+  coverImage: string;
+  gallery: ProjectSlide[];
+  liveUrl?: string;
+  entryTag?: LocalizedText;
+}
+
+export interface EngineeringSystem {
+  id: string;
+  codename: string;
+  title: LocalizedText;
+  role: LocalizedText;
+  summary: LocalizedText;
+  highlights: {
+    en: string[];
+    ar: string[];
+  };
+  stack: string[];
+  status: LocalizedText;
+}
+
+export interface ServicePackage {
+  id: string;
+  title: LocalizedText;
+  priceRange: string;
+  turnaround: LocalizedText;
+  description: LocalizedText;
+  deliverables: {
+    en: string[];
+    ar: string[];
+  };
+  featured?: boolean;
+}
+
+export const PROFILE_URLS = {
+  freelancer: "https://www.freelancer.com/u/moehussieny",
+} as const;
+
+export const SITE_COPY = {
+  brandMonogram: "MO",
+  fullName: {
+    en: "Mohamed Osama Elhosieny",
+    ar: "محمد أسامة الحسيني",
+  },
+  handle: "@moehussieny",
+  nav: {
+    work: { en: "Selected Work", ar: "أبرز الأعمال" },
+    engineering: { en: "AI & Systems", ar: "الذكاء الاصطناعي" },
+    services: { en: "Services", ar: "الخدمات" },
+    about: { en: "About", ar: "نبذة عني" },
+    contact: { en: "Brief Builder", ar: "اطلب مشروعك" },
+    hireCta: { en: "Hire on Freelancer", ar: "وظفني عبر Freelancer" },
+  },
+  hero: {
+    badge: {
+      en: "Available for Brand Systems, Campaign Posters, CapCut Ads & AI Apps",
+      ar: "متاح لمشاريع الهويات البصرية، البوسترات، إعلانات CapCut وتطبيقات الذكاء الاصطناعي",
+    },
+    headlinePrefix: {
+      en: "Precision",
+      ar: "تصميم",
+    },
+    headlineSerif: {
+      en: "Brand Identity,",
+      ar: "هويات بصرية راقية",
+    },
+    headlineSuffix: {
+      en: "engineered with AI.",
+      ar: "مدعومة بهندسة الذكاء الاصطناعي.",
+    },
+    subheadline: {
+      en: "Mohamed Osama Elhosieny — Brand & Logo Designer, Full-Stack AI Engineer (Next.js & Gemini API), and Short-Form CapCut Video Ads Creator backed by 18+ years of Aviation Operations Leadership.",
+      ar: "محمد أسامة الحسيني — مصمم شعارات وهويات بصرية متكاملة، مهندس برمجيات Full-Stack AI (بـ Next.js وGemini API)، وصانع إعلانات فيديو سريعة عبر CapCut بخبرة قيادية تتجاوز 18 عاماً في عمليات الطيران.",
+    },
+    primaryCta: {
+      en: "Explore Selected Work",
+      ar: "استعرض معرض الأعمال",
+    },
+    secondaryCta: {
+      en: "Start a Project Brief",
+      ar: "ابدأ تفاصيل مشروعك",
+    },
+    bentoTitle: {
+      en: "Featured Showcase",
+      ar: "مختارات مميزة",
+    },
+    bentoHint: {
+      en: "Click any card to inspect the full case study",
+      ar: "اضغط على أي عمل لاستعراض التفاصيل والشرائح",
+    },
+  },
+  stats: [
+    {
+      value: "18+",
+      label: { en: "Years Operations Leadership", ar: "سنة قيادة عمليات الطيران" },
+    },
+    {
+      value: "8",
+      label: { en: "Curated Brand Systems", ar: "هوية وحملة بصرية موثقة" },
+    },
+    {
+      value: "3",
+      label: { en: "Production AI Platforms", ar: "منظومات ذكاء اصطناعي عاملة" },
+    },
+    {
+      value: "24–48h",
+      label: { en: "Rapid Creative Turnaround", ar: "تسليم إبداعي سريع" },
+    },
+  ],
+  workSection: {
+    kicker: { en: "CURATED PORTFOLIO", ar: "معرض الأعمال المختارة" },
+    title: {
+      en: "Brand Identities, Arabic Typography & Campaign Direction",
+      ar: "تصميم الشعارات، الهويات العربية، وحملات البوسترات التجارية",
+    },
+    subtitle: {
+      en: "Every system is built for sharp real-world legibility—across embossed stationery, beverage cans, dark luxury surfaces, and high-converting digital screens.",
+      ar: "كل هوية بصرية تُصمم بدقة لتظهر بأعلى جودة في الواقع: على الكروت والطباعة الفاخرة، منتجات المشروبات، الشاشات الداكنة، ومنصات التواصل.",
+    },
+    filters: {
+      all: { en: "All Work", ar: "كل الأعمال" },
+      identity: { en: "Brand & Logo Identity", ar: "الشعارات والهويات" },
+      campaign: { en: "Campaign & Posters", ar: "البوسترات والحملات" },
+      arabic: { en: "Arabic Branding", ar: "الهويات العربية" },
+    },
+    slidesLabel: { en: "slides", ar: "شرائح" },
+    inspectLabel: { en: "Inspect Case Study", ar: "عرض التفاصيل" },
+  },
+  modal: {
+    close: { en: "Close", ar: "إغلاق" },
+    prev: { en: "Previous slide", ar: "الشريحة السابقة" },
+    next: { en: "Next slide", ar: "الشريحة التالية" },
+    challengeTitle: { en: "Creative Direction", ar: "الرؤية والتحدي" },
+    deliverablesTitle: { en: "Deliverables", ar: "المخرجات" },
+    paletteTitle: { en: "Color Architecture", ar: "لوحة الألوان" },
+    viewLive: { en: "View Live Entry on Freelancer", ar: "معاينة المشاركة المباشرة" },
+    requestSimilar: { en: "Request Similar Project", ar: "اطلب مشروعاً مشابهاً" },
+  },
+  engineeringSection: {
+    kicker: { en: "FULL-STACK & AI ARCHITECTURE", ar: "الهندسة البرمجية والذكاء الاصطناعي" },
+    title: {
+      en: "Production AI Systems & Operations Platforms",
+      ar: "منظومات ذكاء اصطناعي متكاملة ولوحات إدارة عمليات",
+    },
+    subtitle: {
+      en: "Beyond visual craft, I architect and ship end-to-end TypeScript, Next.js, and Python automation products powered by Google Gemini API and structured operational data.",
+      ar: "إلى جانب التصميم الإبداعي، أقوم ببناء أنظمة برمجية متكاملة بـ Next.js وTypeScript وPython مدعومة بـ Google Gemini API لأتمتة العمل وإدارة العمليات.",
+    },
+  },
+  servicesSection: {
+    kicker: { en: "STUDIO CAPABILITIES", ar: "الخدمات الاحترافية" },
+    title: {
+      en: "Three Focused Tracks—From Brand Mark to Production Code",
+      ar: "ثلاثة مسارات متخصصة — من الهوية البصرية وحتى البرمجة الكاملة",
+    },
+    subtitle: {
+      en: "Clear deliverables, rapid iteration, and executive communication tailored for founders, consumer brands, and digital teams.",
+      ar: "مخرجات محددة، سرعة في التنفيذ، وتواصل احترافي يناسب رواد الأعمال والعلامات التجارية والشركات.",
+    },
+    inquireBtn: { en: "Build Brief for This Track", ar: "جهّز طلب لهذه الباقة" },
+  },
+  aboutSection: {
+    kicker: { en: "EXECUTIVE FOUNDATION", ar: "الخلفية المهنية والقيادية" },
+    title: {
+      en: "Where 18+ Years of Aviation Discipline Meets Modern Creative Tech",
+      ar: "حين يلتقي انضباط عمليات الطيران (18+ سنة) مع التصميم والذكاء الاصطناعي",
+    },
+    body1: {
+      en: "Holding a B.Sc. in Computer Science (Modern Academy – Maadi) and over 18 years of frontline Passenger & Flight Operations Leadership with EgyptAir at Cairo International Airport, I bring calm precision, IATA-grade deadline reliability, and structured problem-solving to every brand and software project.",
+      ar: "أحمل بكالوريوس علوم الحاسب (مودرن أكاديمي بالمعادي) وخبرة قيادية تتجاوز 18 عاماً في إدارة عمليات الركاب والرحلات بمصر للطيران في مطار القاهرة الدولي؛ ما يمنح كل مشروع تصميم أو برمجة التزاماً صارماً بالمواعيد ودقة تنفيذية لا تقبل العشوائية.",
+    },
+    body2: {
+      en: "That operational mindset powers both my visual studio—delivering high-contrast brand systems, posters, and high-retention CapCut video ads—and my engineering stack in Next.js, React, Supabase, Python, and Google Gemini AI.",
+      ar: "هذه العقلية القيادية تنعكس مباشرة على جودة الهويات البصرية والبوسترات وإعلانات الفيديو عبر CapCut، وكذلك على بناء الأنظمة البرمجية الحديثة باستخدام Next.js وReact وSupabase وPython وGoogle Gemini AI.",
+    },
+    highlights: [
+      {
+        title: { en: "B.Sc. Computer Science", ar: "بكالوريوس علوم حاسب" },
+        detail: { en: "Modern Academy — Engineering & Software Foundations", ar: "مودرن أكاديمي — أسس هندسة البرمجيات" },
+      },
+      {
+        title: { en: "18+ Yrs Cairo Airport Ops", ar: "18+ سنة مطار القاهرة الدولي" },
+        detail: { en: "EgyptAir Flight & Passenger Operations Discipline", ar: "مصر للطيران — إدارة العمليات والأزمات بدقة" },
+      },
+      {
+        title: { en: "Multi-Disciplinary Studio", ar: "استوديو متعدد التخصصات" },
+        detail: { en: "Logo Identity + CapCut Video Ads + Next.js AI", ar: "هويات بصرية + إعلانات CapCut + برمجة AI" },
+      },
+    ],
+  },
+  contactSection: {
+    kicker: { en: "START A COLLABORATION", ar: "ابدأ التعاون الآن" },
+    title: {
+      en: "Interactive Project Brief Builder",
+      ar: "منشئ تفاصيل المشروع السريع",
+    },
+    subtitle: {
+      en: "Configure your project scope below to generate a ready-to-send brief for Freelancer.com (@moehussieny) with zero friction.",
+      ar: "اختر نوع الخدمة والميزانية وأضف تفاصيل مشروعك لتوليد ملخص احترافي جاهز للنسخ والإرسال مباشرة عبر حسابي على Freelancer.",
+    },
+    serviceLabel: { en: "Select Service Track", ar: "اختر مسار الخدمة" },
+    budgetLabel: { en: "Target Budget Range", ar: "نطاق الميزانية المقترح" },
+    brandLabel: { en: "Brand / Project Name", ar: "اسم البراند أو المشروع" },
+    brandPlaceholder: { en: "e.g. Aura Coffee Roasters", ar: "مثال: علامة قهوة مختصة أو تطبيق AI" },
+    notesLabel: { en: "Goals, Style or Timeline Notes", ar: "الأهداف، الأسلوب المطلوب، أو الموعد" },
+    notesPlaceholder: {
+      en: "Share your target audience, preferred colors, or deliverables...",
+      ar: "اكتب نبذة سريعة عن الجمهور المستهدف، الألوان المفضلة، أو المخرجات المطلوبة...",
+    },
+    previewLabel: { en: "Generated Project Brief", ar: "ملخص الطلب الجاهز للإرسال" },
+    copyBtn: { en: "Copy Brief Text", ar: "نسخ نص الطلب" },
+    copiedBtn: { en: "Copied to Clipboard", ar: "تم النسخ بنجاح" },
+    openFreelancerBtn: { en: "Hire @moehussieny on Freelancer", ar: "اطلب المشروع عبر Freelancer" },
+  },
+  footer: {
+    rights: {
+      en: "Mohamed Osama Elhosieny — Crafted in Next.js 16.",
+      ar: "محمد أسامة الحسيني — صُمم وبُني بواسطة Next.js 16.",
+    },
+    note: {
+      en: "Verified Live Portfolio • Brand Identity • AI Systems • CapCut Ads",
+      ar: "معرض أعمال موثق • هويات بصرية • أنظمة ذكاء اصطناعي • إعلانات CapCut",
+    },
+  },
+} as const;
+
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: "mrcs-juices",
+    slug: "mrcs-juices",
+    category: "campaign",
+    featured: true,
+    year: "2026",
+    title: {
+      en: "Mr C's Juices — 4-Poster Campaign Suite",
+      ar: "Mr C's Juices — حملة 4 بوسترات دعائية متكاملة",
+    },
+    subtitle: {
+      en: "Contemporary Beverage Campaign & Retail Display Posters",
+      ar: "حملة بوسترات عصرية لعلامة عصائر طبيعية 100%",
+    },
+    clientRegion: {
+      en: "Australia • Consumer Beverage",
+      ar: "أستراليا • قطاع المشروبات الطبيعية",
+    },
+    summary: {
+      en: "Four distinct contemporary poster concepts built around Mr C's official 7-flavor cans, balancing clean Australian coastal warmth with bold typographic hierarchy and mandatory nutritional claims.",
+      ar: "أربعة بوسترات إعلانية متكاملة تبرز العبوات السبعة الرسمية لعصائر Mr C's بأسلوب بصري متوازن يجمع بين النقاء الطبيعي والخطوط الجريئة مع إبراز رسائل المنتج الأساسية.",
+    },
+    challenge: {
+      en: "Communicate '100% Juice', 'Never from Concentrate', and 'No Added Sugar' clearly across both single-SKU spotlight posters and full 7-can retail range lockups.",
+      ar: "توصيل رسائل 100% Juice وNever from Concentrate وNo Added Sugar بوضوح تام سواء في بوستر مستقل لماء جوز الهند أو في بوسترات المجموعة الكاملة للسبع نكهات.",
+    },
+    deliverables: {
+      en: [
+        "Master 4-Poster Overview Board",
+        "Poster 01: Coconut Water Minimalist Exclusive",
+        "Poster 02: Sunlit Full-Range Hero Lineup",
+        "Poster 03: Color-Blocked Tropical Retail Grid",
+        "Poster 04: Botanical Night Outdoor Edition",
+      ],
+      ar: [
+        "لوحة العرض الشاملة للحملة (Master Gallery)",
+        "بوستر 01: تصميم حصري نقي لماء جوز الهند",
+        "بوستر 02: التشكيلة الكاملة بإضاءة طبيعية مشرقة",
+        "بوستر 03: تصميم شبكي حيوي للمتاجر والسوشيال",
+        "بوستر 04: إصدار ليلي فاخر للإعلانات الخارجية",
+      ],
+    },
+    palette: [
+      { hex: "#0E4B2F", name: "Botanical Green" },
+      { hex: "#2E7D32", name: "Citrus Leaf" },
+      { hex: "#F4EFE6", name: "Warm Linen" },
+      { hex: "#F59E0B", name: "Mango Amber" },
+    ],
+    coverImage: "/projects/mrcs-master.jpg",
+    gallery: [
+      {
+        src: "/projects/mrcs-master.jpg",
+        caption: {
+          en: "Master Overview — All 4 Contemporary Campaign Directions",
+          ar: "العرض الشامل — الاتجاهات البصرية الأربعة للحملة",
+        },
+      },
+      {
+        src: "/projects/mrcs-01-coconut.jpg",
+        caption: {
+          en: "Poster 01 — Straight From The Coconut (Pure Coconut Water)",
+          ar: "بوستر 01 — Straight From The Coconut (ماء جوز الهند النقي)",
+        },
+      },
+      {
+        src: "/projects/mrcs-02-hero.jpg",
+        caption: {
+          en: "Poster 02 — Real Fruit. Zero Compromise. (Full 7-Can Range)",
+          ar: "بوستر 02 — Real Fruit. Zero Compromise. (مجموعة السبع نكهات)",
+        },
+      },
+      {
+        src: "/projects/mrcs-03-vibrance.jpg",
+        caption: {
+          en: "Poster 03 — Taste The Real Tropics (Color-Block Grid)",
+          ar: "بوستر 03 — Taste The Real Tropics (شبكة الألوان الاستوائية)",
+        },
+      },
+      {
+        src: "/projects/mrcs-04-dark.jpg",
+        caption: {
+          en: "Poster 04 — Nature Unfiltered (Botanical Night Edition)",
+          ar: "بوستر 04 — Nature Unfiltered (الإصدار النباتي الداكن)",
+        },
+      },
+    ],
+    liveUrl: "https://www.freelancer.com/contest/-Natural-Juice-Posters-EST-2805311-byentry-134102696",
+    entryTag: { en: "Live Entry #186", ar: "مشاركة مباشرة #186" },
+  },
+  {
+    id: "printedly",
+    slug: "printedly",
+    category: "identity",
+    featured: true,
+    year: "2026",
+    title: {
+      en: "Printedly — Print Shop Brand Mark",
+      ar: "Printedly — شعار وهوية مطبعة إلكترونية أمريكية",
+    },
+    subtitle: {
+      en: "Tactile Print-Roller Monogram & Custom Wordmark Pairing",
+      ar: "دمج أيقونة رول الطباعة في حرف P مع خط هندسي متناغم",
+    },
+    clientRegion: {
+      en: "United States • Online Print Studio",
+      ar: "الولايات المتحدة • خدمات طباعة احترافية",
+    },
+    summary: {
+      en: "Engineered a sculptural print-roller 'P' monogram paired with bespoke 4x-supersampled geometric lowercase typography (`rintedly`) in Print Navy and Vermilion Red on Cotton Cream stationery.",
+      ar: "تصميم حرف P مستوحى من أسطوانة ورول الطباعة مع موازنة بصرية دقيقة لباقي الكلمة بخط هندسي حديث بالأزرق الكحلي والأحمر القرمزي على خامات ورقية فاخرة.",
+    },
+    challenge: {
+      en: "Match stroke thickness, baseline tension, and bowl curvature between the custom Print-Roller icon and the wordmark while honoring exact client brand colors (`#16233F`, `#BF3F20`, `#FAF6EF`).",
+      ar: "مواءمة سماكة الخط وارتفاع الحروف والانحناءات بدقة متناهية مع أيقونة حرف P والالتزام الكامل بألوان العميل المعتمدة (#16233F و#BF3F20 و#FAF6EF).",
+    },
+    deliverables: {
+      en: [
+        "Sculpted Print-Roller 'P' Lockup",
+        "Reversed Dark & Light Variants",
+        "Hang Tag & Notebook Stationery Mockups",
+        "Color Swatch Spec (#16233F / #BF3F20 / #FAF6EF)",
+      ],
+      ar: [
+        "الشعار الرئيسي بأيقونة رول الطباعة",
+        "النسخ العكسية على الخلفيات الداكنة والفاتحة",
+        "تطبيقات الكروت والبطاقات المطبوعة",
+        "دليل الألوان الدقيقة (#16233F / #BF3F20 / #FAF6EF)",
+      ],
+    },
+    palette: [
+      { hex: "#16233F", name: "Print Navy" },
+      { hex: "#BF3F20", name: "Vermilion Ink" },
+      { hex: "#FAF6EF", name: "Cotton Cream" },
+    ],
+    coverImage: "/projects/printedly.jpg",
+    gallery: [
+      {
+        src: "/projects/printedly.jpg",
+        caption: {
+          en: "Printedly Master Presentation — Wordmark, Monochrome Variants & Print Mockups",
+          ar: "لوحة عرض Printedly — الشعار الرئيسي والنسخ العكسية وتطبيقات الطباعة",
+        },
+      },
+    ],
+    liveUrl: "https://www.freelancer.com/contest/Printing-Company-Logo-Design-2805348-byentry-134102482",
+    entryTag: { en: "Live Entry #580", ar: "مشاركة مباشرة #580" },
+  },
+  {
+    id: "nodjy",
+    slug: "nodjy",
+    category: "identity",
+    featured: true,
+    year: "2026",
+    title: {
+      en: "NODJY — Soaps & Candles Identity",
+      ar: "NODJY — الهوية البصرية لعلامة صابون وشموع فاخرة",
+    },
+    subtitle: {
+      en: "Artisanal Botanical Flame Emblem & Editorial Stationery",
+      ar: "شعار نباتي متوهج وهوية مطبوعة لعلامة منتجات عناية طبيعية",
+    },
+    clientRegion: {
+      en: "Boutique Wellness • Natural Skincare",
+      ar: "منتجات عناية طبيعية • هدايا وشموع",
+    },
+    summary: {
+      en: "Warm lavender-and-terracotta flame lotus identity uniting botanical petals with candle warmth, presented across artisanal soap bars, embossed wood surfaces, and textured business cards.",
+      ar: "هوية بصرية دافئة تجمع بين بتلات الورد ولهب الشموع بدرجات البنفسجي والأورنج الهادئ مع تطبيقات متكاملة على المنتجات والخشب والكروت المطبوعة.",
+    },
+    challenge: {
+      en: "Balance delicate luxury serif typography with a scalable emblem that stays crisp both printed on textured botanical paper and overlaid on warm lifestyle photography.",
+      ar: "تحقيق التوازن بين رقة الخطوط الكلاسيكية وقوة الأيقونة بحيث تحافظ على وضوحها على الورق البارز والصور الدعائية الطبيعية.",
+    },
+    deliverables: {
+      en: [
+        "Primary Lotus Flame Emblem & Wordmark",
+        "Textured Wood & Craft Emboss Showcase",
+        "Botanical Border Business Card System",
+      ],
+      ar: [
+        "الشعار الرئيسي المستوحى من بتلات الزهور واللهب",
+        "عرض الجودة الحرفية على الخامات الطبيعية",
+        "تصميم نظام بطاقات العمل ذات الإطار النباتي",
+      ],
+    },
+    palette: [
+      { hex: "#6B4C9A", name: "Royal Lavender" },
+      { hex: "#E67E45", name: "Warm Amber" },
+      { hex: "#F7F3F8", name: "Alabaster Mist" },
+    ],
+    coverImage: "/projects/nodjy-01-hero.jpg",
+    gallery: [
+      {
+        src: "/projects/nodjy-01-hero.jpg",
+        caption: {
+          en: "01 — Brand Cover & Artisanal Soap/Candle Visual Direction",
+          ar: "01 — الغلاف الرئيسي والاتجاه البصري للمنتجات الطبيعية",
+        },
+      },
+      {
+        src: "/projects/nodjy-02-craft.jpg",
+        caption: {
+          en: "02 — Vector Craftsmanship & Embossed Natural Timber Application",
+          ar: "02 — دقة التفاصيل البصرية والتطبيق على الأسطح الخشبية",
+        },
+      },
+      {
+        src: "/projects/nodjy-03-cards.jpg",
+        caption: {
+          en: "03 — Botanical Business Card Suite & Pastel Color Cards",
+          ar: "03 — منظومة كروت العمل والدرجات اللونية الدافئة",
+        },
+      },
+    ],
+  },
+  {
+    id: "koko-sarl",
+    slug: "koko-sarl",
+    category: "identity",
+    featured: false,
+    year: "2026",
+    title: {
+      en: "KOKO SARL — Agri-Business Corporate Identity",
+      ar: "KOKO SARL — الهوية المؤسسية الكاملة لشركة زراعية",
+    },
+    subtitle: {
+      en: "Modern Mascot Brandmark, Stationery & Corrugated Transport Collateral",
+      ar: "شعار عصري وهوية إدارية وتطبيقات النقل لشركة في الكاميرون",
+    },
+    clientRegion: {
+      en: "Bonapriso, Cameroon • Agribusiness",
+      ar: "بونابريسو، الكاميرون • قطاع الإنتاج الزراعي",
+    },
+    summary: {
+      en: "Distinctive hatching chick silhouette paired with bold geometric sans typography in Forest Emerald and Sunrise Gold, complete with corporate letterhead, dual-sided executive cards, and breathable transport boxes.",
+      ar: "تصميم رمز حيوي متوازن مع تايبوجرافي هندسي قوي بالأخضر الزمردي والذهبي الدافئ، مع ورق مراسلات رسمي وكروت شخصية وتطبيقات الشحن.",
+    },
+    challenge: {
+      en: "Deliver an international corporate aesthetic that feels approachable for B2B buyers while functioning cleanly in single-color stencil ink on corrugated logistics cartons.",
+      ar: "تقديم طابع مؤسسي موثوق يصلح للأوراق الرسمية وفي نفس الوقت يطبع بلون واحد بوضوح عالٍ على صناديق النقل اللوجستية.",
+    },
+    deliverables: {
+      en: [
+        "Primary & Reversed Corporate Lockups",
+        "1-Color Stencil Monochrome System",
+        "Corporate Letterhead & Business Cards",
+        "Corrugated Transport Carton Application",
+      ],
+      ar: [
+        "الشعار الرئيسي والنسخ العكسية الداكنة",
+        "نسخة الطباعة أحادية اللون (Stencil)",
+        "ورق المراسلات الرسمي وكروت الإدارة",
+        "تطبيقات صناديق النقل والشحن",
+      ],
+    },
+    palette: [
+      { hex: "#0D3B2E", name: "Forest Emerald" },
+      { hex: "#E59A28", name: "Sunrise Gold" },
+      { hex: "#F9F8F4", name: "Warm Ivory" },
+    ],
+    coverImage: "/projects/koko-sarl.jpg",
+    gallery: [
+      {
+        src: "/projects/koko-sarl.jpg",
+        caption: {
+          en: "KOKO SARL Corporate Board — Primary Mark, Reversed & Collateral",
+          ar: "لوحة الهوية المؤسسية الكاملة لشركة KOKO SARL",
+        },
+      },
+    ],
+    liveUrl: "https://www.freelancer.com/contest/Logo-Corporate-Identity-Package-2803841-byentry-134065604",
+    entryTag: { en: "Live Entry #741", ar: "مشاركة مباشرة #741" },
+  },
+  {
+    id: "unique-energy",
+    slug: "unique-energy",
+    category: "identity",
+    featured: false,
+    year: "2026",
+    title: {
+      en: "UNIQUE ENERGY — Luxury EV & Biometric Tech",
+      ar: "UNIQUE ENERGY — هوية فاخرة لتقنيات الشحن والبصمة",
+    },
+    subtitle: {
+      en: "Gold Foil Biometric Fingerprint & Lightning Fusion Mark",
+      ar: "دمج البصمة الحيوية مع شرارة الطاقة في هوية ذهبية داكنة",
+    },
+    clientRegion: {
+      en: "Clean Tech • Luxury Smart Charging",
+      ar: "تكنولوجيا الطاقة النظيفة والشحن الذكي",
+    },
+    summary: {
+      en: "High-contrast obsidian and brushed champagne gold mark fusing biometric security ridges with an electric energy bolt for next-generation smart power hardware.",
+      ar: "شعار فائق التباين على خلفية سوداء فاخرة مع لمسات الذهب المصقول يدمج خطوط البصمة الأمنية مع رمز الطاقة الكهربائية.",
+    },
+    challenge: {
+      en: "Ensure fine biometric ridges stay legible at app-icon scale and laser-etched metal finishes without losing luxury minimalism.",
+      ar: "الحفاظ على وضوح تفاصيل البصمة في المقاسات الصغيرة وعلى الأسطح المعدنية المطبوعة بالليزر مع الحفاظ على البساطة الفاخرة.",
+    },
+    deliverables: {
+      en: [
+        "Luxury Gold-on-Obsidian Primary Lockup",
+        "Flat Monochrome Vector Adaptation",
+        "Hardware & Card Foil Mockups",
+      ],
+      ar: [
+        "الشعار الذهبي الفاخر على الخلفية الداكنة",
+        "النسخ المسطحة أحادية اللون",
+        "تطبيقات الأجهزة والكروت المعدنية",
+      ],
+    },
+    palette: [
+      { hex: "#0B0D12", name: "Obsidian Black" },
+      { hex: "#D4AF37", name: "Brushed Gold" },
+      { hex: "#F5F5F5", name: "Platinum White" },
+    ],
+    coverImage: "/projects/unique-energy.jpg",
+    gallery: [
+      {
+        src: "/projects/unique-energy.jpg",
+        caption: {
+          en: "UNIQUE ENERGY — Luxury Biometric Charging Presentation Board",
+          ar: "لوحة عرض UNIQUE ENERGY — الدمج الفاخر للبصمة والطاقة",
+        },
+      },
+    ],
+    liveUrl: "https://www.freelancer.com/contest/Luxury-Fingerprint-Charging-Logo-2805336-byentry-134102148",
+    entryTag: { en: "Live Entry #408", ar: "مشاركة مباشرة #408" },
+  },
+  {
+    id: "janoubia",
+    slug: "janoubia",
+    category: "arabic",
+    featured: true,
+    year: "2026",
+    title: {
+      en: "Janoubia — جنوبية (Voice for Every Woman)",
+      ar: "جنوبية — صوت لكل امرأة (هوية إعلامية وثقافية عربية)",
+    },
+    subtitle: {
+      en: "Arabic Cultural Media Emblem & Empowering Portrait Geometry",
+      ar: "شعار عربي أصيل يجسد المرأة الجنوبية بعنفوان وأناقة معاصرة",
+    },
+    clientRegion: {
+      en: "MENA Media • Women's Cultural Platform",
+      ar: "الشرق الأوسط • منصة إعلامية وثقافية للمرأة",
+    },
+    summary: {
+      en: "Warm sunset-orange triangular silhouette framing an illustrated Southern woman profile paired with bold custom Arabic wordmark ('جنوبية — صوت لكل امرأة').",
+      ar: "تكوين هندسي دافئ بألوان الغروب الذهبي والبرتقالي يحتضن بورتريه معبراً للمرأة الجنوبية مع تايبوجرافي عربي متين وواضح.",
+    },
+    challenge: {
+      en: "Honor authentic Southern cultural details in an iconic modern vector form that feels dignified, proud, and immediately recognizable in social avatars.",
+      ar: "ترجمة الملامح الثقافية والتراثية الأصيلة إلى أيقونة حديثة قوية ومهيبة تحافظ على حضورها في شاشات السوشيال ميديا.",
+    },
+    deliverables: {
+      en: [
+        "Illustrated Portrait Triangular Emblem",
+        "Custom Arabic Logotype & Tagline Lockup",
+        "Social Avatar & Cream Editorial Frame",
+      ],
+      ar: [
+        "الأيقونة التوضيحية الدافئة بإطار مثلثي",
+        "الخط العربي المخصص وشعار (صوت لكل امرأة)",
+        "نسخة العرض الاحترافية لمنصات التواصل والمجلات",
+      ],
+    },
+    palette: [
+      { hex: "#F58220", name: "Desert Sunset" },
+      { hex: "#FBB03B", name: "Warm Amber" },
+      { hex: "#FFF7F0", name: "Cream Linen" },
+    ],
+    coverImage: "/projects/janoubia-brand.jpg",
+    gallery: [
+      {
+        src: "/projects/janoubia-brand.jpg",
+        caption: {
+          en: "Janoubia (جنوبية) — Editorial Showcase & Palette Specification",
+          ar: "جنوبية — لوحة العرض التحريرية وتدرجات الألوان المعتمدة",
+        },
+      },
+    ],
+  },
+  {
+    id: "bohn-law-firm",
+    slug: "bohn-law-firm",
+    category: "identity",
+    featured: false,
+    year: "2026",
+    title: {
+      en: "Bohn Law Firm — Executive Legal Monogram",
+      ar: "Bohn Law Firm — هوية مزدوجة لمكتب محاماة واستشارات",
+    },
+    subtitle: {
+      en: "Architectural BLF Monogram & Cantilevered Justice Pillars",
+      ar: "مفاهيم هندسية رصينة بأسلوب المونوجرام والأعمدة المعمارية",
+    },
+    clientRegion: {
+      en: "Legal & Corporate Advisory",
+      ar: "المجال القانوني والاستشارات التنفيذية",
+    },
+    summary: {
+      en: "Side-by-side dual brand presentation pairing a refined interlocking architectural 'BLF' monogram with an authoritative classical-modern legal wordmark and stationery suite.",
+      ar: "عرض مزدوج لمفهومين رفيعي المستوى يجمعان بين مونوغرام BLF المعماري وأعمدة العدالة بتفاصيل ذهبية وكحلية رصينة.",
+    },
+    challenge: {
+      en: "Project gravitas, architectural permanence, and clarity on legal briefs, signage, and formal executive stationery without cliché gavel tropes.",
+      ar: "إبراز الوقار والثبات المعماري والثقة القانونية دون اللجوء إلى الرموز المكررة والمستهلكة.",
+    },
+    deliverables: {
+      en: [
+        "Concept A & Concept B Dual Showcase",
+        "Debossed Leather & Brass Signage Mockups",
+        "Formal Legal Letterhead & Card System",
+      ],
+      ar: [
+        "عرض مزدوج لمفهومين متكاملين للمقارنة",
+        "تطبيقات اللوحات النحاسية والأوراق القانونية",
+        "نظام المراسلات والكروت التنفيذية",
+      ],
+    },
+    palette: [
+      { hex: "#0F172A", name: "Judicial Navy" },
+      { hex: "#B8955A", name: "Satin Brass" },
+      { hex: "#F8F6F2", name: "Parchment Ivory" },
+    ],
+    coverImage: "/projects/bohn-law-firm.jpg",
+    gallery: [
+      {
+        src: "/projects/bohn-law-firm.jpg",
+        caption: {
+          en: "Bohn Law Firm — Side-by-Side Executive Dual Concept Sheet",
+          ar: "لوحة العرض المزدوج لهوية Bohn Law Firm التنفيذية",
+        },
+      },
+    ],
+  },
+  {
+    id: "stealth-bomber-golf",
+    slug: "stealth-bomber-golf",
+    category: "identity",
+    featured: false,
+    year: "2026",
+    title: {
+      en: "Stealth Bomber Golf Co. — Luxury Emblem",
+      ar: "Stealth Bomber Golf Co. — شعار معدات جولف فاخرة",
+    },
+    subtitle: {
+      en: "Angular Aerodynamic Delta Shield & Matte Gold Hardware Finish",
+      ar: "درع هندسي مستوحى من الطائرات الشبحية بلمسات الذهب الداكن",
+    },
+    clientRegion: {
+      en: "Performance Sports • Precision Golf Equipment",
+      ar: "الرياضة الفاخرة • معدات الجولف الدقيقة",
+    },
+    summary: {
+      en: "Precision-faceted stealth delta wing integrated seamlessly with subtle golf driver geometry in satin gold and matte carbon finishes.",
+      ar: "تصميم جناح شبحي هندسي حاد الحواف مندمج مع تفاصيل رياضة الجولف بلمسات معدنية داكنة وذهبية مطفية.",
+    },
+    challenge: {
+      en: "Fusing stealth aviation aerodynamics with premium country-club elegance suitable for forged club heads, caps, and leather headcovers.",
+      ar: "الجمع بين الديناميكية الهوائية للطائرات الشبحية وفخامة أندية الجولف لطباعة مثالية على المعدات والملابس الجلدية.",
+    },
+    deliverables: {
+      en: [
+        "Faceted Stealth Delta Vector Emblem",
+        "Metallic Embossed Leather & Cap Mockups",
+        "Dark Carbon & Brushed Gold Spec",
+      ],
+      ar: [
+        "أيقونة الجناح الشبحي الهندسي (Vector)",
+        "تطبيقات الجلود والقبعات الرياضية الفاخرة",
+        "نسخة الكربون الداكن والذهب المصقول",
+      ],
+    },
+    palette: [
+      { hex: "#111111", name: "Matte Carbon" },
+      { hex: "#C8A951", name: "Tour Gold" },
+      { hex: "#EAEAEA", name: "Titanium Silver" },
+    ],
+    coverImage: "/projects/stealth-bomber-golf.jpg",
+    gallery: [
+      {
+        src: "/projects/stealth-bomber-golf.jpg",
+        caption: {
+          en: "Stealth Bomber Golf Co. — Hardware & Luxury Apparel Board",
+          ar: "لوحة عرض Stealth Bomber Golf — تطبيقات المعدات والملابس",
+        },
+      },
+    ],
+  },
+];
+
+export const ENGINEERING_SYSTEMS: EngineeringSystem[] = [
+  {
+    id: "vexora-hq",
+    codename: "PLATFORM // 01",
+    title: {
+      en: "Vexora HQ — Multi-Agent AI Operations Hub",
+      ar: "Vexora HQ — مركز عمليات متعدد الوكلاء بالذكاء الاصطناعي",
+    },
+    role: {
+      en: "Architect & Full-Stack AI Engineer",
+      ar: "مهندس معمارية ومطور Full-Stack AI",
+    },
+    summary: {
+      en: "Production web platform built with Next.js 16, React 19, Supabase, and @google/genai SDK featuring Arabic/English RTL-aware PDF generation, RAG context retrieval, and multi-agent executive workflows.",
+      ar: "منصة ويب تشغيلية بـ Next.js 16 وReact 19 وSupabase و@google/genai مع دعم توليد ملفات PDF بالعربية والإنجليزية (RTL/LTR)، وبحث دلالي RAG، وتدفقات عمل ذكية متعددة الوكلاء.",
+    },
+    highlights: {
+      en: [
+        "Google Gemini API (@google/genai) multi-agent orchestration",
+        "Native Arabic PDF shaping & bidi layout engine (pdf-lib + bidi-js)",
+        "Supabase PostgreSQL + Tailwind v4 dark executive UI",
+      ],
+      ar: [
+        "تنسيق وكلاء متعددين عبر واجهة Google Gemini API الرسمية",
+        "محرك توليد PDF يدعم تشكيل اللغة العربية واتجاه RTL بالكامل",
+        "قاعدة بيانات Supabase وواجهة تنفيذية حديثة بـ Tailwind v4",
+      ],
+    },
+    stack: ["Next.js 16", "React 19", "TypeScript", "@google/genai", "Supabase", "pdf-lib"],
+    status: { en: "Active Internal System", ar: "نظام تشغيلي فعلي" },
+  },
+  {
+    id: "jinny-engine",
+    codename: "AUTOMATION // 02",
+    title: {
+      en: "Jinny — Autonomous Market Scout & Voice Assistant",
+      ar: "Jinny — محرك صيد الفرص والمساعد الصوتي الآلي",
+    },
+    role: {
+      en: "Creator & Python Systems Developer",
+      ar: "مبتكر ومطور أنظمة Python والذكاء الصوتي",
+    },
+    summary: {
+      en: "Automated Python daemon pairing Telegram voice/text executive briefings with scheduled opportunity scouting, RAG knowledge retrieval, and scored daily project digests.",
+      ar: "خدمة خلفية مكتوبة بـ Python تربط تلجرام بإحاطات صوتية ونصية فورية، وتقوم بمسح يومي للمشاريع المتاحة وتصنيفها وتوليد تقارير تنفيذية بصيغ PDF وWord.",
+    },
+    highlights: {
+      en: [
+        "Scheduled contest & project scoring pipeline (daily_scout.py)",
+        "Interactive Arabic/English voice briefings & Telegram daemon",
+        "Local semantic RAG memory (jinny_rag.py) & automated PDF reports",
+      ],
+      ar: [
+        "مراقبة وتقييم الفرص والمشاريع آلياً بشكل يومي",
+        "ملخصات صوتية وتفاعلية ثنائية اللغة عبر Telegram",
+        "ذاكرة معرفة دلالية محلية وتقارير PDF/DOCX آلية",
+      ],
+    },
+    stack: ["Python", "RAG Search", "Telegram Bot", "TTS/STT Audio", "Automation"],
+    status: { en: "Running 24/7 Daemon", ar: "يعمل في الخلفية 24/7" },
+  },
+  {
+    id: "opscontrol360",
+    codename: "OPERATIONS // 03",
+    title: {
+      en: "OpsControl360 — Aviation Roster & Flight Intelligence",
+      ar: "OpsControl360 — منصة تحليل جداول الطيران والمناوبات",
+    },
+    role: {
+      en: "Domain Operations Architect & Developer",
+      ar: "مهندس عمليات الطيران ومطور المنصة",
+    },
+    summary: {
+      en: "Turnkey operational analytics system transforming raw PDF and Excel airline crew/passenger rosters into clean SQLite records and live shift-readiness dashboards.",
+      ar: "منصة تحليل عمليات تحوّل جداول الرحلات والمناوبات من ملفات PDF وExcel المعقدة إلى قواعد بيانات منظمة ولوحات متابعة تشغيلية فورية.",
+    },
+    highlights: {
+      en: [
+        "Automated PDF & Excel roster ingestion & validation",
+        "On-time performance & shift coverage diagnostics",
+        "Built from 18+ years of real Cairo Airport ops insight",
+      ],
+      ar: [
+        "استخراج وتحقق آلي من جداول PDF وExcel التشغيلية",
+        "مؤشرات تغطية الورديات وكفاءة الانضباط الزمني للرحلات",
+        "مصمم من خبرة ميدانية حقيقية تفوق 18 عاماً في مطار القاهرة",
+      ],
+    },
+    stack: ["TypeScript", "SQLite", "PDF/Excel Parsing", "Ops Dashboards", "IATA Logic"],
+    status: { en: "Production Tooling", ar: "أداة تشغيلية متكاملة" },
+  },
+];
+
+export const SERVICE_PACKAGES: ServicePackage[] = [
+  {
+    id: "brand-identity",
+    title: {
+      en: "Brand & Logo Identity Suite",
+      ar: "باقة الشعار والهوية البصرية المتكاملة",
+    },
+    priceRange: "$150 – $500",
+    turnaround: { en: "2–4 Days", ar: "2 إلى 4 أيام" },
+    description: {
+      en: "Bespoke logo mark (Arabic, English, or bilingual), verified color hierarchy, typography pairing, and realistic print/digital mockups ready for immediate launch.",
+      ar: "شعار احترافي مخصص (عربي أو إنجليزي أو ثنائي اللغة)، مع دليل ألوان وخطوط متناسقة ونماذج عرض واقعية جاهزة للنشر والطباعة فوراً.",
+    },
+    deliverables: {
+      en: [
+        "Primary + Reversed + Monochrome Lockups",
+        "Vector Source Files (SVG / PDF / AI-ready)",
+        "High-Res PNG/JPG + Business Stationery Mockups",
+      ],
+      ar: [
+        "الشعار الرئيسي والنسخ العكسية وأحادية اللون",
+        "ملفات فيكتور قابلة للتكبير اللانهائي (SVG / PDF)",
+        "صور عالية الدقة مع موك أب للكروت والأوراق الرسمية",
+      ],
+    },
+    featured: true,
+  },
+  {
+    id: "posters-capcut",
+    title: {
+      en: "Campaign Posters & CapCut Video Ads",
+      ar: "باقة البوسترات الإعلانية وفيديوهات CapCut",
+    },
+    priceRange: "$150 – $450",
+    turnaround: { en: "24–48 Hours", ar: "24 إلى 48 ساعة" },
+    description: {
+      en: "Scroll-stopping commercial posters and fast-cut vertical Reels/TikTok ads edited in CapCut with sharp opening hooks, pacing, sound design, and clear CTAs.",
+      ar: "تصميم بوسترات حملات متكاملة بالإضافة لمونتاج إعلانات الفيديو السريعة بـ CapCut مع خطاف بصري قوي (Hooks) ومؤثرات صوتية مخصصة للمبيعات.",
+    },
+    deliverables: {
+      en: [
+        "Print & Social Poster Series (Custom Assets)",
+        "High-Retention Reels / TikTok / Shorts Ad Cut",
+        "Ad Copy Hooks + Subtitles & Audio Sync",
+      ],
+      ar: [
+        "سلسلة بوسترات مخصصة للطباعة ومنصات التواصل",
+        "فيديو إعلاني سريع ومؤثر لـ Reels وTikTok",
+        "صياغة الخطاف الإعلاني ومزامنة الصوت والنصوص",
+      ],
+    },
+  },
+  {
+    id: "fullstack-ai",
+    title: {
+      en: "Full-Stack Next.js & Gemini AI Apps",
+      ar: "باقة تطوير مواقع وتطبيقات الذكاء الاصطناعي",
+    },
+    priceRange: "$1,200 – $5,000+",
+    turnaround: { en: "1–3 Weeks", ar: "1 إلى 3 أسابيع" },
+    description: {
+      en: "Modern web applications, interactive brand sites, operations dashboards, and custom Gemini AI automation backends engineered for speed, reliability, and RTL/LTR polish.",
+      ar: "بناء مواقع وتطبيقات ويب حديثة بـ Next.js ولوحات تحكم وأتمتة مخصصة مدعومة بـ Google Gemini API، مع دعم كامل للغتين العربية والإنجليزية.",
+    },
+    deliverables: {
+      en: [
+        "Next.js / React / TypeScript Clean Architecture",
+        "Google Gemini AI & Supabase Database Integration",
+        "Responsive Dark/Light UI + Production Deployment",
+      ],
+      ar: [
+        "تطوير متكامل بـ Next.js وReact وTypeScript",
+        "ربط ذكي مع Google Gemini API وقاعدة بيانات Supabase",
+        "تصميم متجاوب سريع الأداء وجاهز للنشر السحابي",
+      ],
+    },
+  },
+];
